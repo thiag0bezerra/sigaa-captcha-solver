@@ -1,0 +1,8 @@
+engineStrict: true
+strictPeerDependencies: true
+strictDepBuilds: true
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+minimumReleaseAge: 10080
+savePrefix: ''
+allowBuilds: {}
