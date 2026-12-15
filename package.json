@@ -6,8 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "pnpm typecheck && pnpm lint && pnpm fmt:check && pnpm test",
-    "demo": "node src/demo.ts",
-    "example:login": "node --env-file-if-exists=.env examples/run-login.ts",
+    "example:login": "node --env-file-if-exists=.env examples/login.ts",
     "fmt": "prettier --write .",
     "fmt:check": "prettier --check .",
     "lint": "eslint --max-warnings 0",
