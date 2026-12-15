@@ -44,5 +44,11 @@
     "libReplacement": false,
     "pretty": true
   },
-  "include": ["src/**/*.ts", "lint/**/*.ts", "eslint.config.ts", "prettier.config.ts"]
+  "include": [
+    "src/**/*.ts",
+    "examples/**/*.ts",
+    "lint/**/*.ts",
+    "eslint.config.ts",
+    "prettier.config.ts"
+  ]
 }

@@ -1,12 +1,9 @@
-function describeError(error: unknown): string {
-  return Error.isError(error) ? error.message : String(error);
-}
-
-async function run(main: () => Promise<void>): Promise<void> {
+async function run(main: () => Promise<void>, failureMessage?: string): Promise<void> {
   try {
     await main();
   } catch (error: unknown) {
-    process.stderr.write(`${describeError(error)}\n`);
+    const message = failureMessage ?? (Error.isError(error) ? error.message : 'Erro inesperado');
+    process.stderr.write(`${message}\n`);
     process.exitCode = 1;
   }
 }

@@ -5,12 +5,14 @@
   "description": "ALTCHA solver e demo Playwright para o login do SIGAA UFPB",
   "type": "module",
   "scripts": {
-    "check": "pnpm typecheck && pnpm lint && pnpm fmt:check",
+    "check": "pnpm typecheck && pnpm lint && pnpm fmt:check && pnpm test",
     "demo": "node src/demo.ts",
+    "example:login": "node --env-file-if-exists=.env examples/run-login.ts",
     "fmt": "prettier --write .",
     "fmt:check": "prettier --check .",
     "lint": "eslint --max-warnings 0",
     "solve": "node src/solve.ts",
+    "test": "node --test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

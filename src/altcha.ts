@@ -3,6 +3,9 @@ import { promisify } from 'node:util';
 
 const CHALLENGE_URL = 'https://sigaa.ufpb.br/sigaa/gerarDesafioCaptcha';
 const FETCH_TIMEOUT_MS = 10_000;
+const DERIVATION_BUDGET_MS = 2000;
+const MAX_DERIVATION_COST = 100_000;
+const MAX_DERIVED_KEY_BYTES = 64;
 const COUNTER_BYTES = 4;
 const MAX_COUNTER = 4_294_967_295;
 
@@ -123,10 +126,20 @@ async function deriveKeyHex(parameters: ChallengeParameters, counter: number): P
   return key.toString('hex');
 }
 
+function assertDerivationLimits({ cost, keyLength }: ChallengeParameters): void {
+  if (cost > MAX_DERIVATION_COST || keyLength > MAX_DERIVED_KEY_BYTES) {
+    throw new RangeError('Parâmetros excedem os limites locais de processamento');
+  }
+}
+
 async function solveChallenge(challenge: Challenge): Promise<Solution> {
+  assertDerivationLimits(challenge.parameters);
   const prefix = challenge.parameters.keyPrefix.toLowerCase();
   const start = performance.now();
   for (let counter = 0; counter <= MAX_COUNTER; counter += 1) {
+    if (performance.now() - start >= DERIVATION_BUDGET_MS) {
+      throw new Error('Prazo de processamento excedido');
+    }
     const derivedKey = await deriveKeyHex(challenge.parameters, counter);
     if (derivedKey.startsWith(prefix)) {
       return { counter, derivedKey, time: Math.round(performance.now() - start) };

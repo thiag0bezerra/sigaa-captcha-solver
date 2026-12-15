@@ -18,7 +18,7 @@ function classify(pageText: string): string {
   if (pageText.includes(CREDENTIALS_REJECTED)) {
     return 'CAPTCHA aceito; credenciais recusadas';
   }
-  return 'CAPTCHA aceito; sem mensagem de erro conhecida';
+  return 'Resultado indeterminado';
 }
 
 function replaceAltchaField(value: string): void {
@@ -66,4 +66,4 @@ async function main(): Promise<void> {
   await page.waitForTimeout(INSPECTION_MS);
 }
 
-await run(main);
+await run(main, 'Falha ao executar o demo do SIGAA.');
